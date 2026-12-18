@@ -1,0 +1,95 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{shared/lecture-frontmatter}[2026/12/18 Contents and open-source notice]
+\RequirePackage{tikz}
+\RequirePackage{graphicx}
+
+\definecolor{LectureFrontInk}{HTML}{702A9C}
+\definecolor{LectureFrontLight}{HTML}{DDBCEA}
+\definecolor{LectureFrontMid}{HTML}{9839BA}
+\definecolor{LectureFrontDark}{HTML}{73259C}
+\definecolor{LectureFrontCorner}{HTML}{B52DCB}
+\newfontfamily\LectureContentsLatin[FakeBold=1.65]{Arial}
+\newCJKfontfamily\LectureFrontChinese[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+\newCJKfontfamily\LectureContentsSubject[FakeBold=.75]{STXingkai}
+\newlength{\LectureContentsReferenceWidth}
+\setlength{\LectureContentsReferenceWidth}{210mm}
+
+\newcommand{\LectureContentsDecoration}{%
+  \pgfmathparse{\strip@pt\paperwidth/\strip@pt\LectureContentsReferenceWidth}%
+  \edef\LectureContentsScale{\pgfmathresult}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \clip (current page.south west) rectangle (current page.north east);
+    \begin{scope}[shift={(current page.north west)},scale=\LectureContentsScale,transform shape]
+      \shade[left color=LectureFrontCorner,right color=LectureFrontMid]
+        (8.36mm,0)--(55.76mm,0)--(26.16mm,-30.5mm)--(15.16mm,-30.5mm)
+        --(8.36mm,-37.2mm)--cycle;
+      \shade[left color=LectureFrontCorner,right color=LectureFrontDark]
+        (8.36mm,0)--(44.96mm,0)--(17.46mm,-28.6mm)--(8.36mm,-37.2mm)--cycle;
+      \draw[LectureFrontLight,line width=3.6mm,line cap=round]
+        (179.77mm,-21mm)--(199.7mm,1mm);
+      \draw[LectureFrontDark,line width=3.6mm,line cap=round]
+        (186.27mm,-29.8mm)--(199.7mm,-15.1mm);
+      \draw[LectureFrontMid,line width=2.5mm,line cap=round]
+        (193.07mm,-35.4mm)--(199.7mm,-28.6mm);
+      \foreach \xa/\ya/\xb/\yb in {174.77/17.9/178.07/14.2,
+          178.37/31.3/194.77/12.8,191.47/30.6/199.17/22.1,186.27/36.9/190.07/32.6}{
+        \draw[LectureCoverInk,line width=.7mm]
+          (\xa mm,-\ya mm)--(\xb mm,-\yb mm);}
+      \node[anchor=north west,text=LectureFrontInk,
+        font=\LectureContentsLatin\fontsize{57pt}{62pt}\selectfont]
+        at (8.16mm,-45.6mm) {\scalebox{.8945}[.978]{CONTENTS}};
+      \node[anchor=north west,font=\sffamily\LectureFrontChinese\bfseries\fontsize{35pt}{41pt}\selectfont]
+        at (110.8mm,-48.3mm) {/目录};
+    \end{scope}
+  \end{tikzpicture}}
+
+\newcommand{\LectureContentsRow}[4]{%
+  % Ignore deeper rows left by a previous version's auxiliary file.
+  \ifnum#1=0\relax
+    \par\noindent
+    \LectureNamedTarget{lecture.contents.#4}%
+    \hyperlink{#4.#1}{%
+      \makebox[\linewidth][l]{%
+        \sffamily\LectureFrontChinese\bfseries\color{LectureFrontInk}%
+        \strut #2\hfill{\normalfont(#3)}}}%
+    \par
+  \fi}
+\newcommand{\LectureContents}{%
+  \clearpage\thispagestyle{empty}%
+  \thispdfpagelabel{目录}%
+  \pdfbookmark[0]{目录}{lecture.contents}%
+  \LectureContentsDecoration
+  \par\vspace*{43mm}%
+  {\centering\color{LectureFrontInk}\LectureContentsSubject
+    \fontsize{27bp}{31bp}\selectfont 高等数学\par}%
+  \vspace{6mm}%
+  \begingroup
+    \setlength{\parskip}{0pt}%
+    \fontsize{11.3bp}{20.4bp}\selectfont
+    \@starttoc{toc}%
+  \endgroup
+  \clearpage}
+
+\newcounter{lectureprefacesection}
+\newcommand{\LecturePrefaceSection}[1]{%
+  \par\addvspace{4mm}\stepcounter{lectureprefacesection}%
+  {\noindent\color{LectureFrontInk}\sffamily\LectureFrontChinese\bfseries
+    \fontsize{14.5bp}{20bp}\selectfont \zhnum{lectureprefacesection}、#1\par}%
+  \nobreak\vspace{1.2mm}}
+\NewDocumentEnvironment{LectureOpenSourceNotice}{}{%
+  \clearpage\thispagestyle{empty}%
+  \thispdfpagelabel{开源声明}%
+  \pdfbookmark[0]{开源声明}{lecture.open.source}%
+  \setcounter{lectureprefacesection}{0}%
+  \setlength{\parskip}{.35em}%
+  \setlength{\parindent}{2em}%
+  \fontsize{10.5bp}{16.5bp}\selectfont
+  \vspace*{9mm}%
+  {\noindent\color{LectureFrontInk}\sffamily\LectureFrontChinese\bfseries
+    \fontsize{28bp}{34bp}\selectfont 开源声明\par}%
+  \vspace{1.8mm}%
+  \noindent{\color{LectureFrontInk}\rule{.38\linewidth}{1.2pt}}\par
+  \vspace{4.5mm}%
+  \ignorespaces
+}{\par\clearpage}
+\endinput

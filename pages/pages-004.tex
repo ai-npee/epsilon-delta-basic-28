@@ -1,0 +1,56 @@
+\noindent 上严格单增；同理可定义单调不增、严格单减。
+\LectureNote \LectureNoteItem 若 $f(x)$ 在区间 $I$ 上可导，$f(x)$ 在区间 $I$ 上单调不减 $\Longleftrightarrow f'(x)\geqslant0$。
+\LectureNoteContinuation\LectureNoteItem 对任意的 $x_1,x_2\in I$，$x_1\ne x_2$，有
+\[
+\begin{aligned}
+ f(x)\text{ 在区间 } I\text{ 上是单调不减函数}
+ &\Longleftrightarrow (x_1-x_2)[f(x_1)-f(x_2)]\geqslant0\\
+ &\Longleftrightarrow \frac{f(x_1)-f(x_2)}{x_1-x_2}\geqslant0\text{。}\\
+ f(x)\text{ 在区间 } I\text{ 上是严格单增函数}
+ &\Longleftrightarrow (x_1-x_2)[f(x_1)-f(x_2)]>0\\
+ &\Longleftrightarrow \frac{f(x_1)-f(x_2)}{x_1-x_2}>0\text{。}
+\end{aligned}
+\]
+\vspace{4bp}
+\LecturePrintQuestion{monotone}
+
+\LectureSolution{monotone} $\forall x_1,x_2\in D$，$x_1<x_2$。
+\par 由 $y=f(x)$，$y=g(x)$ 均是 $D$ 上的非负单调不减函数，
+\LectureContinuation 可知 $0\leqslant f(x_1)\leqslant f(x_2)$，$0\leqslant g(x_1)\leqslant g(x_2)$。
+\[
+\begin{aligned}
+ &f(x_2)g(x_2)-f(x_1)g(x_1)\\
+ &\quad=f(x_2)g(x_2)-f(x_2)g(x_1)+f(x_2)g(x_1)-f(x_1)g(x_1)\\
+ &\quad=\underbrace{f(x_2)}_{\color{lecturepurple}\geqslant0}
+  \underbrace{[g(x_2)-g(x_1)]}_{\color{lecturepurple}\geqslant0}
+  +\underbrace{g(x_1)}_{\color{lecturepurple}\geqslant0}
+  \underbrace{[f(x_2)-f(x_1)]}_{\color{lecturepurple}\geqslant0}\\
+ &\quad\geqslant0\text{，}
+\end{aligned}
+\]
+\LectureContinuation 故 $f(x)\cdot g(x)$ 在 $D$ 上也是单调不减函数。
+
+\vspace{3bp}
+\LecturePart 周期性
+
+设函数 $y=f(x)$ 定义在 $D$ 上，若存在一个 $T>0$，使得对于任意的 $x\in D$，$x\pm T\in D$，且 $f(x+T)=f(x)$，则称 $y=f(x)$ 是以周期为 $T$ 的周期函数。
+
+\LectureExtension $-f\left(x+\dfrac T2\right)=f(x)\Rightarrow f(x)$ 是以 $T$ 为周期的函数；
+\[
+\begin{aligned}
+ f\left(x+\frac T2\right)=\frac{k}{f(x)}\quad(k\ne0)
+ &\Rightarrow f(x)\text{ 是以 }T\text{ 为周期的函数；}\\[3pt]
+ f\left(x+\frac T2\right)=-f(x)+k
+ &\Rightarrow f(x)\text{ 是以 }T\text{ 为周期的函数。}
+\end{aligned}
+\]
+
+\LecturePrintQuestion{period}
+\LectureResetQuestions
+\LectureSolution{period} \LectureQuestionLabel[periodstep]\kern0bp\relax 令 $h(x)=f(g(x))$，
+\[
+ h(x+T)=f(g(x+T))=f(g(x))=h(x)\text{，}
+\]
+\LectureContinuation 故 $h(x)$ 也以 $T$ 为周期。
+\LectureQuestion 设 $g(x)=\cos x$，$f(x)=xe^x$，易知 $g(x)$ 以 $2\pi$ 为周期，
+\LectureContinuation 由\LectureJump{lecture.part.solution.period.1}{（\ref*{periodstep}）}知 $f(g(x))$ 也以 $2\pi$ 为周期。

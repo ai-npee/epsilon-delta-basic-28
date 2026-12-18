@@ -1,0 +1,156 @@
+\newcommand{\LectureFramework}{%
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={anchor=west,inner sep=0pt},
+  framework brace/.style={decorate,decoration={brace,mirror,amplitude=2.7bp},line width=.25bp}]
+  \node at (8,47) {\LectureFrameworkLabel{functions}{函数的基本概念与性质}};
+  \node at (8,103) {\LectureFrameworkLabel{implicit}{隐函数}};
+  \node at (8,120) {\LectureFrameworkLabel{arithmetic}{常用数学运算基础}};
+  \node at (8,153) {\LectureFrameworkLabel{inequalities}{不等式基础}};
+  \draw[framework brace] (2,44)--(2,155);
+  \draw[framework brace] (115,3)--(115,90);
+  \draw[framework brace] (64,135)--(64,170);
+  \foreach \y/\LectureMapKey/\LectureMapText in
+    {5/concept/函数的概念与三要素,21/properties/函数的性质,37/inverse/反函数,
+    53/composition/复合函数,69/plot/函数作图,85/elementary/初等函数与基本初等函数}{
+    \node at (120,\y) {\LectureFrameworkLabel{\LectureMapKey}{\LectureMapText}};
+  }
+  \foreach \y/\LectureMapKey/\LectureMapText in
+    {136/absolute/绝对值不等式,152/basicineq/基本不等式,168/bounds/常用放缩}{
+    \node at (69,\y) {\LectureFrameworkLabel{\LectureMapKey}{\LectureMapText}};
+  }
+\end{tikzpicture}}
+
+\newcommand{\LecturePiecewisePlot}{%
+\begin{tikzpicture}[x=9mm,y=4.6mm]
+  \draw[lecture axis] (-2,0)--(2.1,0) node[right] {$x$};
+  \draw[lecture axis] (0,-2.3)--(0,3.2) node[above] {$y$};
+  \draw[lecture curve,domain=-1.65:0,samples=40] plot (\x,{\x*\x});
+  \draw[lecture curve] (0,-1)--(1.28,-2.28);
+  \fill[black] (0,-1) circle[radius=1.5pt];
+  \draw[black,fill=white] (0,0) circle[radius=1.5pt];
+  \node[below right] at (0,0) {$0$};
+  \node[left] at (0,-1) {$-1$};
+  \node[overlay,anchor=north west,inner sep=0pt] at (current bounding box.north west)
+    {\leavevmode\LectureNamedTarget{lecture.plot.piecewise}};
+\end{tikzpicture}%
+}
+
+\newcommand{\LectureReciprocalPlots}{%
+\begin{tikzpicture}[x=13mm,y=5.05mm]
+  \draw[lecture axis] (-2.35,0)--(2.38,0) node[right] {$x$};
+  \draw[lecture axis] (0,-3.1)--(0,3.52) node[above] {$y$};
+  \node at (0,4.72) {$y=\sec x=\dfrac1{\cos x}$};
+  \foreach \k/\tick in {-1.5/{$-\frac{3\pi}{2}$},-.5/{$-\frac{\pi}{2}$},.5/{$\frac{\pi}{2}$},1.5/{$\frac{3\pi}{2}$}}{
+    \draw[lecture guide] (\k,-3.08)--(\k,3.08);
+    \draw (\k,-.10)--(\k,.10);
+    \node[below,fill=white,inner sep=1pt] at (\k,-.16) {\tick};
+  }
+  \foreach \j in {-1,1}{
+    \draw[lecture guide] (-2.20,\j)--(2.20,\j);
+    \node[right,fill=white,inner sep=1pt] at (0,\j) {$\j$};
+  }
+  \foreach \lo/\hi in {-2.21/-1.602,-1.398/-.602,-.398/.398,.602/1.398,1.602/2.21}{
+    \draw[lecture curve,domain=\lo:\hi,samples=50] plot (\x,{1/cos(180*\x)});
+  }
+  \node[below left] at (0,0) {$O$};
+\end{tikzpicture}\hspace{7mm}\begin{tikzpicture}[x=13mm,y=5.05mm]
+  \draw[lecture axis] (-2.35,0)--(2.38,0) node[right] {$x$};
+  \draw[lecture axis] (0,-3.1)--(0,3.52) node[above] {$y$};
+  \node at (0,4.72) {$y=\csc x=\dfrac1{\sin x}$};
+  \foreach \k/\tick in {-2/{$-2\pi$},-1/{$-\pi$},1/{$\pi$},2/{$2\pi$}}{
+    \draw[lecture guide] (\k,-3.08)--(\k,3.08);
+    \draw (\k,-.10)--(\k,.10);
+    \node[below,fill=white,inner sep=1pt] at (\k,-.16) {\tick};
+  }
+  \foreach \j in {-1,1}{
+    \draw[lecture guide] (-2.20,\j)--(2.20,\j);
+    \node[right,fill=white,inner sep=1pt] at (0,\j) {$\j$};
+  }
+  \foreach \lo/\hi in {-1.898/-1.102,-.898/-.102,.102/.898,1.102/1.898}{
+    \draw[lecture curve,domain=\lo:\hi,samples=50] plot (\x,{1/sin(180*\x)});
+  }
+  \node[below left] at (0,0) {$O$};
+\end{tikzpicture}%
+}
+
+\newcommand{\LectureArcsinPlot}{%
+\begin{tikzpicture}[x=14mm,y=7.2mm,baseline=(current bounding box.center)]
+  \draw[lecture axis] (-1.53,0)--(1.76,0) node[right] {$x$};
+  \draw[lecture axis] (0,-1.94)--(0,2.06) node[above] {$y$};
+  \draw[lecture guide] (-1,0)--(-1,-1.5708)--(0,-1.5708);
+  \draw[lecture guide] (1,0)--(1,1.5708)--(0,1.5708);
+  \draw[lecture curve,domain=-90:90,samples=85] plot ({sin(\x)},{\x*pi/180});
+  \node[above] at (-1,0) {$-1$}; \node[below] at (1,0) {$1$};
+  \node[left] at (0,1.5708) {$\frac\pi2$};
+  \node[right] at (0,-1.5708) {$-\frac\pi2$};
+  \node[above right] at (.9,1.52) {$y=\arcsin x$};
+\end{tikzpicture}%
+}
+
+\newcommand{\LectureArccosPlot}{%
+\begin{tikzpicture}[x=14mm,y=7.2mm,baseline=(current bounding box.center)]
+  \draw[lecture axis] (-1.53,0)--(1.76,0) node[right] {$x$};
+  \draw[lecture axis] (0,-.43)--(0,3.61) node[above] {$y$};
+  \draw[lecture guide] (-1,0)--(-1,3.1416)--(0,3.1416);
+  \draw[lecture curve,domain=0:180,samples=85] plot ({cos(\x)},{\x*pi/180});
+  \node[below] at (-1,0) {$-1$}; \node[below] at (1,0) {$1$};
+  \node[right] at (0,3.1416) {$\pi$};
+  \node[above right] at (0,1.5708) {$\frac\pi2$};
+\end{tikzpicture}%
+}
+
+\newcommand{\LectureArctanPlot}{%
+\begin{tikzpicture}[x=5.5mm,y=6.7mm]
+  \draw[lecture axis] (-4.1,0)--(4.37,0) node[right] {$x$};
+  \draw[lecture axis] (0,-2.1)--(0,2.18) node[above] {$y$};
+  \foreach \lev/\tick in {1.5708/{$\frac\pi2$},-1.5708/{$-\frac\pi2$}}{
+    \draw[lecture guide] (-4.05,\lev)--(4.05,\lev) node[right] {\tick};}
+  \draw[lecture curve,domain=-4:4,samples=70] plot (\x,{atan(\x)*pi/180});
+\end{tikzpicture}%
+}
+
+\newcommand{\LectureArccotPlot}{%
+\begin{tikzpicture}[x=5.5mm,y=6.7mm]
+  \draw[lecture axis] (-4.1,0)--(4.37,0) node[right] {$x$};
+  \draw[lecture axis] (0,-.63)--(0,3.65) node[above] {$y$};
+  \draw[lecture guide] (-4.05,3.1416)--(4.05,3.1416);
+  \node[above right] at (0,3.1416) {$\pi$};
+  \node[above right] at (0,1.5708) {$\frac\pi2$};
+  \draw[lecture curve,domain=-4:4,samples=70] plot (\x,{pi/2-atan(\x)*pi/180});
+\end{tikzpicture}%
+}
+
+\newcommand{\LectureSineBounds}{%
+\begin{tikzpicture}[x=11.6mm,y=10.7mm,baseline=(current bounding box.center)]
+  \draw[lecture axis] (-2.0,0)--(2.5,0) node[right] {$x$};
+  \draw[lecture axis] (0,-1.5)--(0,1.65) node[above] {$y$};
+  \draw[lecture guide] (-1.5708,0)--(-1.5708,-1);
+  \draw[lecture guide] (1.5708,0)--(1.5708,1)--(0,1);
+  \draw[lecture bound] (-1.3,-1.3)--(1.4,1.4) node[right] {$y=x$};
+  \draw[lecture bound] (0,0)--(1.5708,1);
+  \draw[lecture curve,domain=-1.5708:1.5708,samples=55]
+    plot (\x,{sin(deg(\x))}) node[right] {$y=\sin x$};
+  \node[below right,text=lecturepurple] at (.77,.49) {$\frac2\pi x$};
+  \node[above] at (-1.5708,0) {$-\frac\pi2$};
+  \node[below] at (1.5708,0) {$\frac\pi2$};
+  \node[left] at (0,1) {$1$};
+\end{tikzpicture}%
+}
+
+\newcommand{\LectureTangentBounds}{%
+\begin{tikzpicture}[x=11.6mm,y=8.65mm,baseline=(current bounding box.center)]
+  \draw[lecture axis] (-2.08,0)--(2.29,0) node[right] {$x$};
+  \draw[lecture axis] (0,-2.12)--(0,2.44) node[above] {$y$};
+  \foreach \lev in {-1.5708,1.5708}
+    \draw[lecture guide] (\lev,-2.04)--(\lev,2.3);
+  \draw[lecture bound] (-1.33,-1.33)--(1.64,1.64) node[right] {$y=x$};
+  \draw[lecture bound] (0,0)--(.7854,1);
+  \draw[lecture curve,domain=-1.12:1.16,samples=70]
+    plot (\x,{tan(deg(\x))}) node[above right] {$y=\tan x$};
+  \draw[lecture guide] (.7854,0)--(.7854,1)--(0,1);
+  \node[text=lecturepurple,left] at (0,1) {$1$};
+  \node[text=lecturepurple,left] at (.65,1.50) {$y=\frac4\pi x$};
+  \node[below] at (-1.5708,0) {$-\frac\pi2$};
+  \node[below,text=lecturepurple] at (.7854,0) {$\frac\pi4$};
+  \node[below] at (1.5708,0) {$\frac\pi2$};
+\end{tikzpicture}%
+}

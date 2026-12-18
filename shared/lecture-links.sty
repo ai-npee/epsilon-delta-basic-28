@@ -1,0 +1,46 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{shared/lecture-links}[2026/12/18 Native navigation using existing visible labels]
+% These targets are anchored in the rendered material, not in recall counters.
+\DeclareRobustCommand{\LectureNamedTarget}[1]{%
+  \Hy@raisedlink{\hyper@anchorstart{#1}\hyper@anchorend}}
+\DeclareRobustCommand{\LectureJump}[2]{\hyperlink{#1}{#2}}
+% XeTeX's text-driven links otherwise omit the coloured edge of a TikZ badge.
+% A sized xdvipdfmx annotation uses the visible box and adds no extractable text.
+\DeclareRobustCommand{\LectureBoxJump}[2]{%
+  \leavevmode\begingroup
+    \sbox\z@{#2}%
+    \special{pdf:ann width \the\wd\z@\space height \the\ht\z@\space depth \the\dp\z@\space
+      << /Subtype /Link /Border [0 0 0] /A << /S /GoTo /D (#1) >> >>}%
+    \box\z@
+  \endgroup}
+\newcommand{\LectureFrameworkLabel}[2]{%
+  \LectureNamedTarget{lecture.map.#1}\LectureJump{lecture.body.#1}{#2}}
+\newcommand{\LectureBodyLabel}[2]{%
+  \if\relax\detokenize{#1}\relax#2%
+  \else\LectureNamedTarget{lecture.body.#1}\LectureJump{lecture.map.#1}{#2}\fi}
+\newif\ifLectureSolutions
+\LectureSolutionstrue
+\newcommand{\LecturePromptRole}{prompt}
+\newcommand{\LectureSolutionRole}{solution}
+\newcommand{\LectureNumberedID}{}
+\newcommand{\LectureNumberedRole}{}
+\newcommand{\LectureNumberedOther}{}
+\newcommand{\LectureQuestionBookmarkLevel}{4}
+\newcommand{\LecturePromptContext}[1]{%
+  \def\LectureNumberedID{#1}\let\LectureNumberedRole\LecturePromptRole
+  \let\LectureNumberedOther\LectureSolutionRole}
+\newcommand{\LectureSolutionContext}[1]{%
+  \def\LectureNumberedID{#1}\let\LectureNumberedRole\LectureSolutionRole
+  \let\LectureNumberedOther\LecturePromptRole}
+\newcommand{\LecturePartNavigation}[1]{%
+  \ifx\LectureNumberedID\@empty#1%
+  \else
+    \edef\LecturePartHere{lecture.part.\LectureNumberedRole.\LectureNumberedID.\arabic{lecturequestion}}%
+    \edef\LecturePartElsewhere{lecture.part.\LectureNumberedOther.\LectureNumberedID.\arabic{lecturequestion}}%
+    \LectureNamedTarget{\LecturePartHere}%
+    \ifLectureSolutions\LectureJump{\LecturePartElsewhere}{#1}\else#1\fi
+    \ifx\LectureNumberedRole\LecturePromptRole
+      \bookmark[dest=\LecturePartHere,level=\LectureQuestionBookmarkLevel]{（\arabic{lecturequestion}）}%
+    \fi
+  \fi}
+\endinput

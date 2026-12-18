@@ -1,0 +1,78 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{shared/lecture-cover}[2026/12/18 Epsilon-delta cover for the 28 exam edition]
+\RequirePackage{tikz}
+\RequirePackage{graphicx}
+
+% The original epsilon-delta composition is drawn on a 210 x 297 mm canvas.
+% Scale it uniformly to the lecture trim, while the purple band spans the sheet.
+\definecolor{LectureCoverPaper}{HTML}{FEFEFE}
+\definecolor{LectureCoverInk}{HTML}{35158D}
+\definecolor{LectureCoverBand}{HTML}{602E9F}
+\definecolor{LectureCoverWordmarkInk}{HTML}{8B55BB}
+\definecolor{LectureCoverBadgeInk}{HTML}{5A2A9E}
+
+\newfontfamily\LectureCoverYearLatin{Microsoft YaHei Bold}
+\newCJKfontfamily\LectureCoverYearChinese[Path=C:/Windows/Fonts/]{Noto Sans SC Bold (TrueType).otf}
+\newCJKfontfamily\LectureCoverChinese[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+
+% These two hooks are called by the vector path in the reference project.
+\newcommand{\EDCoverWordmarkLayerBegin}{%
+  \begin{scope}\pgfsetfillcolor{LectureCoverWordmarkInk}\pgfseteorule}
+\newcommand{\EDCoverWordmarkLayerEnd}{\pgfusepath{fill}\end{scope}}
+
+\newlength{\LectureCoverReferenceHeight}
+\setlength{\LectureCoverReferenceHeight}{297mm}
+\newlength{\LectureCoverRibbonHeight}
+\setlength{\LectureCoverRibbonHeight}{92.8mm}
+
+\NewDocumentCommand{\LectureCover}{}{%
+  \begingroup
+  \pgfmathparse{\strip@pt\paperheight/\strip@pt\LectureCoverReferenceHeight}%
+  \edef\LectureCoverScale{\pgfmathresult}%
+  \dimen@=\LectureCoverScale\LectureCoverRibbonHeight
+  \edef\LectureCoverBandHeight{\the\dimen@}%
+  \hypersetup{pageanchor=false}%
+  \thispagestyle{empty}%
+  \thispdfpagelabel{封面}%
+  \pdfbookmark[0]{封面}{lecture.cover}%
+  \null
+  \begin{tikzpicture}[remember picture,overlay]
+    \clip (current page.south west) rectangle (current page.north east);
+    \fill[LectureCoverPaper] (current page.south west) rectangle (current page.north east);
+    \fill[LectureCoverBand] (current page.south west) rectangle
+      ([yshift=\LectureCoverBandHeight]current page.south east);
+    \begin{scope}[shift={(current page.center)},scale=\LectureCoverScale,transform shape]
+      \path[rounded corners=3mm,fill=black,opacity=.14]
+        (-70.2mm,113.9mm) rectangle (-25.2mm,99.1mm);
+      \path[rounded corners=3mm,fill=LectureCoverBadgeInk]
+        (-70.5mm,114.4mm) rectangle (-25.5mm,99.6mm);
+      \draw[rounded corners=3mm,draw=LectureCoverInk,line width=1.05pt]
+        (-70.5mm,114.4mm) rectangle (-25.5mm,99.6mm);
+      \draw[rounded corners=2.2mm,draw=white,opacity=.72,line width=.55pt]
+        (-69.5mm,113.4mm) rectangle (-26.5mm,100.6mm);
+      \node[anchor=center,text=white,
+        font=\LectureCoverYearLatin\LectureCoverYearChinese\fontsize{26pt}{30pt}\selectfont]
+        at (-48mm,107mm) {28\kern.03em 考研};
+      \node[anchor=north west,text=LectureCoverInk,
+        font=\sffamily\LectureCoverChinese\bfseries\fontsize{59pt}{68pt}\selectfont]
+        at (-72mm,87mm) {\scalebox{1.035}[1]{高等数学：}};
+      \node[anchor=north west,text=LectureCoverInk,
+        font=\sffamily\LectureCoverChinese\bfseries\fontsize{35pt}{41pt}\selectfont]
+        at (-72.5mm,60.4mm) {\scalebox{1.034}[1.04]{epsilon-delta基础课讲义}};
+      \node[anchor=north west,text=black,
+        font=\sffamily\LectureCoverChinese\fontsize{26pt}{32pt}\selectfont]
+        at (-72.2mm,31.25mm) {\scalebox{.995}[1]{主编\quad 贾政童（epsilon-delta）}};
+    \end{scope}
+    \begin{scope}[shift={(current page.center)},scale=\LectureCoverScale]
+      \pgftransformshift{\pgfpoint{-4.58mm}{-92.59mm}}%
+      \pgfsetxvec{\pgfpoint{\dimexpr132.64mm/1622\relax}{0pt}}%
+      \pgfsetyvec{\pgfpoint{0pt}{\dimexpr52.49mm/642\relax}}%
+      \input{assets/cover/wordmark-path.tex}%
+    \end{scope}
+  \end{tikzpicture}%
+  \clearpage
+  \hypersetup{pageanchor=true}%
+  \endgroup
+  \pagenumbering{arabic}%
+}
+\endinput

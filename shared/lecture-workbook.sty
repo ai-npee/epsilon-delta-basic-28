@@ -1,0 +1,78 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesExplPackage{lecture-workbook}{2026-12-18}{1.0}{Question-only layout for lecture}
+\LectureSolutionsfalse
+\ExplSyntaxOn
+\box_new:N \l_lecture_workbook_question_box
+\dim_new:N \l_lecture_workbook_slot_dim
+\dim_new:N \l_lecture_workbook_blank_dim
+\dim_new:N \l_lecture_workbook_stem_dim
+\msg_new:nnn {lecture-workbook}{bad-size}{Unknown~question~size~'#1'.}
+\msg_new:nnn {lecture-workbook}{too-tall}{The~stem~of~question~'#1'~does~not~fit~on~a~page.}
+
+% Reference layout: three short or two standard questions per full page.
+% The slot grows for a long stem so it still has room for handwritten work.
+\cs_new_protected:Npn \lecture_workbook_requirements:n #1
+ {
+  \str_case_e:nnF { \LectureQuestionSize{#1} }
+   {
+    {short}
+     {
+      \dim_set:Nn \l_lecture_workbook_slot_dim { \textheight/3 - 2pt }
+      \dim_set:Nn \l_lecture_workbook_blank_dim { 4.3\baselineskip }
+     }
+    {standard}
+     {
+      \dim_set:Nn \l_lecture_workbook_slot_dim { \textheight/2 - 2pt }
+      \dim_set:Nn \l_lecture_workbook_blank_dim { 7\baselineskip }
+     }
+    {long}
+     {
+      \dim_set:Nn \l_lecture_workbook_slot_dim { \textheight - 2pt }
+      \dim_set:Nn \l_lecture_workbook_blank_dim { 12\baselineskip }
+     }
+   }
+   { \msg_fatal:nnx {lecture-workbook}{bad-size}{\LectureQuestionSize{#1}} }
+ }
+
+\cs_new_protected:Npn \lecture_workbook_question:n #1
+ {
+  \lecture_workbook_requirements:n {#1}
+  % Typeset the stem once. The box carries the bookmark and labels to the
+  % actual page, and prevents a question from parting with its writing space.
+  \vbox_set:Nn \l_lecture_workbook_question_box
+   {
+    \hsize=\linewidth
+    \LecturePrintQuestion{#1}
+    \LecturePrintContinuation{#1}
+    \par
+   }
+  \dim_set:Nn \l_lecture_workbook_stem_dim
+   { \box_ht:N \l_lecture_workbook_question_box + \box_dp:N \l_lecture_workbook_question_box }
+  \dim_compare:nNnF { \l_lecture_workbook_stem_dim + 2\baselineskip } < { \textheight }
+    { \msg_fatal:nnn {lecture-workbook}{too-tall}{#1} }
+  \dim_set:Nn \l_lecture_workbook_slot_dim
+   {
+    \dim_min:nn { \textheight - 2pt }
+     {
+      \dim_max:nn { \l_lecture_workbook_slot_dim }
+       { \l_lecture_workbook_stem_dim + \l_lecture_workbook_blank_dim }
+     }
+   }
+  \par\penalty0\nointerlineskip
+  \vbox to \l_lecture_workbook_slot_dim
+   { \box_use_drop:N \l_lecture_workbook_question_box \vfil }
+ }
+
+\NewDocumentCommand \LectureWorkbookPrint {m}
+ {
+  \LectureChapter{#1}
+  \medskip
+  \group_begin:
+  \cs_set:Npn \LectureQuestionBookmarkLevel {2}
+  \cs_set_protected:Npn \LectureExampleBookmark ##1
+   { \pdfbookmark[1]{例\thelectureexample}{workbook.##1} }
+  \LectureMapQuestions{\lecture_workbook_question:n}
+  \group_end:
+ }
+\ExplSyntaxOff
+\endinput

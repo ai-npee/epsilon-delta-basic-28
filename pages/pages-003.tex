@@ -1,0 +1,52 @@
+\vspace*{-17bp}
+$f(x)$ 在区间 $I$ 上有界 $\Longleftrightarrow \exists M>0$，对于 $\forall x\in I$，$|f(x)|\leqslant M$。
+
+\LecturePrintQuestion{bounded}
+
+\LectureSolution{bounded} $|f(x)|=|\sin x\cdot e^{\cos x}|=|\sin x|\cdot|e^{\cos x}|\leqslant1\cdot e^1$，
+\LectureContinuation 故 $\forall x\in\mathbf R$，$|f(x)|\leqslant e$，即 $f(x)$ 在 $\mathbf R$ 上有界。
+
+\LecturePart 奇偶性
+
+设 $f(x)$ 的定义域 $D$ 关于原点对称。若对于 $\forall x\in D$，有
+\[
+\begin{cases}
+ f(x)=f(-x),\text{ 则 }f(x)\text{ 为偶函数；}\\
+ f(x)=-f(-x),\text{ 则 }f(x)\text{ 为奇函数。}
+\end{cases}
+\]
+\LectureExtension 函数 $f(x)$ 的对称轴和对称中心。
+\[
+\begin{array}{l@{\qquad}l}
+y=f(x)\text{ 的对称轴为 }x=a & y=f(x)\text{ 的对称中心为 }(a,b)\\
+\Longleftrightarrow f(a+x)=f(a-x) & \Longleftrightarrow f(a+x)+f(a-x)=2b\\
+\Longleftrightarrow f(2a-x)=f(x) & \Longleftrightarrow f(2a-x)+f(x)=2b
+\end{array}
+\]
+
+\begingroup
+\LecturePrintQuestion{parity}
+\LectureResetQuestions
+\LectureSolution{parity} \LectureQuestionLabel 令 $g(x)=f(x)+f(-x)$，$g(-x)=f(-x)+f(x)$，
+\LectureContinuation 可知 $g(x)=g(-x)$，故 $g(x)$ 为偶函数。
+\par 令 $h(x)=f(x)-f(-x)$，$h(-x)=f(-x)-f(x)$，
+\LectureContinuation 可知 $h(x)=-h(-x)$，故 $h(x)$ 为奇函数。
+\par 令 $R(x)=f(|x|)$，$R(-x)=f(|-x|)=f(|x|)$，
+\LectureContinuation 可知 $R(x)=R(-x)$，故 $R(x)$ 为偶函数。
+\LectureQuestion 偶函数：$f_1(x),f_7(x)$；奇函数：$f_2(x),f_3(x),f_4(x),f_5(x),f_8(x)$；
+\LectureContinuation 非奇非偶函数：$f_6(x)$。
+\endgroup
+
+\medskip
+\LectureExtension $y=\dfrac1{2^x+1}$ 的对称中心为 $\left(0,\dfrac12\right)$。证明：令 $f(x)=\dfrac1{2^x+1}$，
+\[
+ f(x)+f(-x)=\frac1{2^x+1}+\frac1{2^{-x}+1}
+ =\frac1{2^x+1}+\frac{2^x}{2^x+1}
+ =\frac{2^x+1}{2^x+1}=1\text{，}
+\]
+\LectureContinuation 故 $y=f(x)$ 的对称中心为 $\left(0,\dfrac12\right)$。
+
+\vspace{4bp}
+\LecturePart 单调性
+
+设 $f(x)$ 的定义域为 $D$，区间 $I\subset D$。如果对于区间 $I$ 上的任意两点 $x_1,x_2$，$x_1<x_2$ 时，恒有 $f(x_1)\leqslant f(x_2)$，则称 $f(x)$ 在区间 $I$ 上单调不减；若 $f(x_1)<f(x_2)$，则称 $f(x)$ 在区间 $I$%

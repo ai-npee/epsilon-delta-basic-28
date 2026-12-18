@@ -1,0 +1,63 @@
+% Shared example stems, in print order. Solutions stay in the lecture pages.
+\DeclareLectureQuestion{domain}{short}{%
+$y=f(x)$ 的定义域是 $[0,1]$，则 $y=f(2x+1)$ 的定义域是 \LectureBlank。
+}
+
+\DeclareLectureQuestion{formula}{standard}{%
+\LectureResetQuestions
+\LectureQuestionLabel 已知 $f(x)-2f(-x)=x^3+x$，求 $f(x)$ 的解析式。
+}[%
+\LectureQuestion 已知 $2f(x)+x^2f\left(\dfrac1x\right)=x^3$，求 $f(x)$ 的解析式。
+\LectureQuestion 已知 $f\left(x-\dfrac1x\right)=x^2+\dfrac1{x^2}$，求 $f(x)$ 的解析式。
+\LectureQuestion 已知 $f(\sin x+\cos x)=\sin x\cos x$，求 $f(x)$ 的解析式。
+]
+
+\DeclareLectureQuestion{bounded}{short}{%
+证明：$f(x)=\sin x\cdot e^{\cos x}$ 在 $\mathbf R$ 上有界。
+}
+
+\DeclareLectureQuestion{parity}{standard}{%
+\LectureResetQuestions
+\LectureQuestionLabel 证明：$f(x)+f(-x)$ 是偶函数，$f(x)-f(-x)$ 是奇函数，$f(|x|)$ 是偶函数。
+\LectureQuestion 下列函数中哪些是奇函数？哪些是偶函数？哪些是非奇非偶函数？
+\[
+\begin{gathered}
+ f_1(x)=e^x+e^{-x},\quad f_2(x)=e^x-e^{-x},\quad
+ f_3(x)=\ln\frac{1+x}{1-x},\quad f_4(x)=\frac{2^x+1}{2^x-1},\\
+ f_5(x)=\ln(x+\sqrt{x^2+1}),\quad f_6(x)=\frac1{2^x+1},\quad f_7(x)=\cos(\sin x),\\
+ f_8(x)=\sqrt[3]{(1+x)^2}-\sqrt[3]{(1-x)^2}\text{。}
+\end{gathered}
+\]
+}
+
+\DeclareLectureQuestion{monotone}{standard}{%
+设 $y=f(x)$，$y=g(x)$ 均是 $D$ 上的非负单调不减函数。证明：$f(x)\cdot g(x)$ 也是单调不减函数。
+}
+
+\DeclareLectureQuestion{period}{standard}{%
+\LectureResetQuestions
+\LectureQuestionLabel 证明：若 $g(x)$ 是以 $T$ 为周期的函数，则 $f(g(x))$ 也以 $T$ 为周期。
+\LectureQuestion $f(x)=\cos x\cdot e^{\cos x}$ 是否为周期函数？请说明理由。
+}
+
+\DeclareLectureQuestion{inverse}{standard}{%
+求函数 $y=f(x)=\ln(x+\sqrt{x^2+1})$ 的反函数 $x=g(y)$，并求该反函数的定义域。
+}
+
+\DeclareLectureQuestion{composition}{short}{%
+设 $g(x)=\begin{cases}2-x,&x\leqslant0,\\2+x,&x>0,\end{cases}$
+$f(x)=\begin{cases}x^2,&x<0,\\-x-1,&x\geqslant0,\end{cases}$
+则 $g(f(x))=$ \LectureBlank。
+}
+
+\DeclareLectureQuestion{trigidentities}{standard}{%
+\LectureResetQuestions
+\LectureQuestionLabel $y\in\left[-\dfrac\pi2,\dfrac\pi2\right]$，$\arcsin(\sin y)=$\LectureBlank；$y\in[0,\pi]$，$\arccos(\cos y)=$\LectureBlank；
+\LectureQuestion $x\in[-1,1]$，$\sin(\arcsin x)=$\LectureBlank；$x\in[-1,1]$，$\cos(\arccos x)=$\LectureBlank；
+\LectureQuestion $x\in[-1,1]$，$\sin(\arccos x)=$\LectureBlank；$x\in[-1,1]$，$\cos(\arcsin x)=$\LectureBlank；
+\LectureQuestion $x\in[-1,1]$，$\arcsin x+\arccos x=$\LectureBlank。
+}
+
+\DeclareLectureQuestion{cosbranches}{standard}{%
+设 $y=\cos x$，$0\leqslant x\leqslant2\pi$，求所有单调区间上的反函数。
+}

@@ -1,0 +1,42 @@
+\vspace*{1bp}
+\fontsize{10.3bp}{15.25bp}\selectfont
+\LecturePoint[inverse]{反函数}
+设函数 $y=f(x)$ 的定义域为 $D_1$，值域为 $D_2$。如果对于每一个 $y\in D_2$，必存在唯一的 $x\in D_1$，使得 $y=f(x)$ 成立，则由此定义了一个新的函数 $x=\varphi(y)$。这个函数称为函数 $y=f(x)$ 的反函数，一般记作 $x=f^{-1}(y)$。
+\LectureNote \LectureNoteItem 严格单调函数必有反函数，但具有反函数的函数不一定严格单调。
+\LectureNoteContinuation\LectureNoteItem $y=e^x$ 的反函数为 $x=\ln y$，但将二者画在同一坐标系中，二者图像完全重合，这与大家高中时期对反函数的认识不同。实际上这是字母导致的错觉，两个函数是否是反函数我们只关注对应法则 $f$ 与 $\varphi$，与字母无关。
+
+\LecturePrintQuestion{inverse}
+
+\LectureSolution{inverse} 由 $y=\ln(x+\sqrt{x^2+1})$，知
+\[
+\begin{aligned}
+ -y&=-\ln(x+\sqrt{x^2+1})\\
+ &=\ln\frac{1}{x+\sqrt{x^2+1}}\\
+ &=\ln\frac{\sqrt{x^2+1}-x}{x^2+1-x^2}\\
+ &=\ln(\sqrt{x^2+1}-x)\text{，}
+\end{aligned}
+\]
+\LectureResetCircles\LectureMark{inverseA}\LectureMark{inverseB}
+\noindent 可知\hfill
+$\begin{cases}
+ e^y=x+\sqrt{x^2+1},&\LectureEquationTag{inverseA}\\
+ e^{-y}=\sqrt{x^2+1}-x,&\LectureEquationTag{inverseB}
+\end{cases}$\hfill\mbox{}\par\smallskip
+\LectureContinuation \LectureCircleRef{inverseA} $-$ \LectureCircleRef{inverseB}，得
+\[
+\begin{aligned}
+ 2x&=e^y-e^{-y}\text{，}\\
+ x&=\tfrac12(e^y-e^{-y})\text{。}
+\end{aligned}
+\]
+\LectureContinuation 定义域：$\{y\mid y\in\mathbf R\}$。
+
+\vspace{20bp}
+\LecturePoint[composition]{复合函数}
+设函数 $u=g(x)$ 定义域为 $D_1$，值域为 $D_2$，函数 $y=f(u)$ 的定义域为 $D$，且 $D_2\subset D$，则 $y=f(g(x))$（$x\in D_1$）称为由函数 $u=g(x)$ 和函数 $y=f(u)$ 构成的复合函数，定义域为 $g(x)$ 的定义域 $D_1$，$u$ 为中间变量。
+
+\vspace{13bp}
+\LecturePrintQuestion{composition}
+
+\LectureSolution{composition} \LectureResetSteps\LectureStep 先作出\LectureJump{lecture.plot.piecewise}{内层函数 $y=f(x)$ 的图像}：
+\par{\centering\noindent\LectureBoxJump{lecture.plot-use.piecewise}{\LecturePiecewisePlot}\par}

@@ -1,0 +1,49 @@
+\vspace*{-2bp}
+\fontsize{10.3bp}{18.4bp}\selectfont
+\setlength\abovedisplayskip{9bp}
+\setlength\belowdisplayskip{9bp}
+\setlength\abovedisplayshortskip{8bp}
+\setlength\belowdisplayshortskip{8bp}
+\LecturePrintContinuation{formula}
+
+\LectureResetQuestions
+\LectureSolution{formula} \LectureQuestionLabel 由 $f(x)-2f(-x)=x^3+x$，用 $-x$ 替换 $x$，得
+\[
+ f(-x)-2f(x)=-x^3-x\text{，}
+\]
+\LectureResetCircles\LectureMark{oddA}\LectureMark{oddB}
+\noindent 联立两个等式，\hfill
+$\begin{cases}
+ f(x)-2f(-x)=x^3+x,&\LectureEquationTag{oddA}\\
+ f(-x)-2f(x)=-x^3-x,&\LectureEquationTag{oddB}
+\end{cases}$\hfill\mbox{}\par\smallskip
+\LectureContinuation \LectureCircleRef{oddA} $+$ \LectureCircleRef{oddB} $\times2$，得 $-3f(x)=-x^3-x$，进而得到 $f(x)=\dfrac13x^3+\dfrac13x$。
+
+\vspace{13bp}
+\LectureQuestion 由 $2f(x)+x^2f\left(\dfrac1x\right)=x^3$，用 $\dfrac1x$ 替换 $x$，得
+\[
+ 2f\left(\frac1x\right)+\frac1{x^2}f(x)=\frac1{x^3}\text{，}
+\]
+\LectureResetCircles\LectureMark{recipA}\LectureMark{recipB}
+\noindent 联立两个等式，\hfill
+$\begin{cases}
+ 2f(x)+x^2f\left(\dfrac1x\right)=x^3,&\LectureEquationTag{recipA}\\[5pt]
+ 2f\left(\dfrac1x\right)+\dfrac1{x^2}f(x)=\dfrac1{x^3},&\LectureEquationTag{recipB}
+\end{cases}$\hfill\mbox{}\par\smallskip
+\LectureContinuation \LectureCircleRef{recipA} $\times2-$ \LectureCircleRef{recipB} $\times x^2$，得 $4f(x)-f(x)=2x^3-\dfrac1x$，进而得到 $f(x)=\dfrac23x^3-\dfrac13\cdot\dfrac1x$。
+
+\vspace{13bp}
+\LectureQuestion $f\left(x-\dfrac1x\right)=x^2+\dfrac1{x^2}=\left(x-\dfrac1x\right)^2+2$。
+\par 令 $x-\dfrac1x=t$，得 $f(t)=t^2+2$，
+\LectureContinuation 进而得到 $f(x)=x^2+2$。
+
+\vspace{13bp}
+\vspace{6bp}
+\LectureQuestion $f(\sin x+\cos x)=\sin x\cos x=\dfrac{(\sin x+\cos x)^2-1}{2}$。
+\par 令 $\sin x+\cos x=t$（$t\in[-\sqrt2,\sqrt2]$），得 $f(t)=\dfrac{t^2-1}{2}$，
+\LectureContinuation 进而得到 $f(x)=\dfrac{x^2-1}{2}$，$x\in[-\sqrt2,\sqrt2]$。
+
+\vspace{42bp}
+\LecturePoint[properties]{函数的基本性质}
+\LectureResetParts
+\LecturePart 有界性
