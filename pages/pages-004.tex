@@ -1,16 +1,18 @@
 \noindent 上严格单增；同理可定义单调不增、严格单减。
+\begin{LectureNoteBlock}
 \LectureNote \LectureNoteItem 若 $f(x)$ 在区间 $I$ 上可导，$f(x)$ 在区间 $I$ 上单调不减 $\Longleftrightarrow f'(x)\geqslant0$。
 \LectureNoteContinuation\LectureNoteItem 对任意的 $x_1,x_2\in I$，$x_1\ne x_2$，有
 \[
 \begin{aligned}
- f(x)\text{ 在区间 } I\text{ 上是单调不减函数}
- &\Longleftrightarrow (x_1-x_2)[f(x_1)-f(x_2)]\geqslant0\\
+ f(x)\text{\CJKfamily{\CJKrmdefault} 在区间 } I\text{\CJKfamily{\CJKrmdefault} 上是单调不减函数}
+ &\Longleftrightarrow (x_1-x_2)(f(x_1)-f(x_2))\geqslant0\\
  &\Longleftrightarrow \frac{f(x_1)-f(x_2)}{x_1-x_2}\geqslant0\text{。}\\
- f(x)\text{ 在区间 } I\text{ 上是严格单增函数}
- &\Longleftrightarrow (x_1-x_2)[f(x_1)-f(x_2)]>0\\
+ f(x)\text{\CJKfamily{\CJKrmdefault} 在区间 } I\text{\CJKfamily{\CJKrmdefault} 上是严格单增函数}
+ &\Longleftrightarrow (x_1-x_2)(f(x_1)-f(x_2))>0\\
  &\Longleftrightarrow \frac{f(x_1)-f(x_2)}{x_1-x_2}>0\text{。}
 \end{aligned}
 \]
+\end{LectureNoteBlock}
 \vspace{4bp}
 \LecturePrintQuestion{monotone}
 
@@ -21,10 +23,10 @@
 \begin{aligned}
  &f(x_2)g(x_2)-f(x_1)g(x_1)\\
  &\quad=f(x_2)g(x_2)-f(x_2)g(x_1)+f(x_2)g(x_1)-f(x_1)g(x_1)\\
- &\quad=\underbrace{f(x_2)}_{\color{lecturepurple}\geqslant0}
-  \underbrace{[g(x_2)-g(x_1)]}_{\color{lecturepurple}\geqslant0}
-  +\underbrace{g(x_1)}_{\color{lecturepurple}\geqslant0}
-  \underbrace{[f(x_2)-f(x_1)]}_{\color{lecturepurple}\geqslant0}\\
+ &\quad=\underbrace{f(x_2)}_{\text{\color{lecturebadgepurple}\fontsize{5.919bp}{6.6bp}\selectfont$\geqslant0$}}
+  \underbrace{[g(x_2)-g(x_1)]}_{\text{\color{lecturebadgepurple}\fontsize{5.919bp}{6.6bp}\selectfont$\geqslant0$}}
+  +\underbrace{g(x_1)}_{\text{\color{lecturebadgepurple}\fontsize{5.919bp}{6.6bp}\selectfont$\geqslant0$}}
+  \underbrace{[f(x_2)-f(x_1)]}_{\text{\color{lecturebadgepurple}\fontsize{5.919bp}{6.6bp}\selectfont$\geqslant0$}}\\
  &\quad\geqslant0\text{，}
 \end{aligned}
 \]

@@ -129,6 +129,20 @@
   \LectureSolutionContext{#1}%
   \par\indent\kern .48bp\LectureNamedTarget{lecture.solution.#1}%
   \LectureBoxJump{lecture.prompt.#1}{\LectureSolutionBadge}\nobreak\hspace{5.84bp}\ignorespaces}
+% Scope the CJK note font without touching the math font or later paragraphs.
+\NewDocumentEnvironment{LectureNoteBlock}{}{\par\LectureKai}{\par}
+% Keep the original case rows, with a narrower open brace.
+\newsavebox{\LectureCaseRows}
+\newsavebox{\LectureCaseBrace}
+\newcommand{\LectureSlimCases}[1]{%
+  \begingroup
+  \renewcommand{\arraystretch}{1.2}%
+  \sbox{\LectureCaseRows}{$\begin{array}{@{}l@{\quad}l@{}}#1\end{array}$}%
+  \setlength{\nulldelimiterspace}{0pt}%
+  \sbox{\LectureCaseBrace}{$\left\{\vphantom{\usebox{\LectureCaseRows}}\right.$}%
+  \mathopen{\scalebox{.68}[1]{\usebox{\LectureCaseBrace}}}%
+  \mskip 2mu\usebox{\LectureCaseRows}%
+  \endgroup}
 \newcounter{lecturenoteitem}
 \newcommand{\LectureNoteItem}{%
   \stepcounter{lecturenoteitem}%

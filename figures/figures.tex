@@ -20,15 +20,14 @@
 \end{tikzpicture}}
 
 \newcommand{\LecturePiecewisePlot}{%
-\begin{tikzpicture}[x=9mm,y=4.6mm]
+\begin{tikzpicture}[x=9.5mm,y=4.15mm]
   \draw[lecture axis] (-2,0)--(2.1,0) node[right] {$x$};
-  \draw[lecture axis] (0,-2.3)--(0,3.2) node[above] {$y$};
+  \draw[lecture axis] (0,-3.28)--(0,3.2) node[above left,inner sep=1bp] {$y$};
   \draw[lecture curve,domain=-1.65:0,samples=40] plot (\x,{\x*\x});
-  \draw[lecture curve] (0,-1)--(1.28,-2.28);
+  \draw[lecture curve] (0,-1)--(1.96,-2.96);
   \fill[black] (0,-1) circle[radius=1.5pt];
   \draw[black,fill=white] (0,0) circle[radius=1.5pt];
-  \node[below right] at (0,0) {$0$};
-  \node[left] at (0,-1) {$-1$};
+  \node[left,inner sep=1.4bp] at (0,-1) {$-1$};
   \node[overlay,anchor=north west,inner sep=0pt] at (current bounding box.north west)
     {\leavevmode\LectureNamedTarget{lecture.plot.piecewise}};
 \end{tikzpicture}%
@@ -38,7 +37,7 @@
 \begin{tikzpicture}[x=13mm,y=5.05mm]
   \draw[lecture axis] (-2.35,0)--(2.38,0) node[right] {$x$};
   \draw[lecture axis] (0,-3.1)--(0,3.52) node[above] {$y$};
-  \node at (0,4.72) {$y=\sec x=\dfrac1{\cos x}$};
+  \node at (1.20,4.72) {$y=\sec x=\dfrac1{\cos x}$};
   \foreach \k/\tick in {-1.5/{$-\frac{3\pi}{2}$},-.5/{$-\frac{\pi}{2}$},.5/{$\frac{\pi}{2}$},1.5/{$\frac{3\pi}{2}$}}{
     \draw[lecture guide] (\k,-3.08)--(\k,3.08);
     \draw (\k,-.10)--(\k,.10);
@@ -46,16 +45,16 @@
   }
   \foreach \j in {-1,1}{
     \draw[lecture guide] (-2.20,\j)--(2.20,\j);
-    \node[right,fill=white,inner sep=1pt] at (0,\j) {$\j$};
+    \node[below right,fill=white,inner sep=.5bp] at (.05,\j) {$\j$};
   }
   \foreach \lo/\hi in {-2.21/-1.602,-1.398/-.602,-.398/.398,.602/1.398,1.602/2.21}{
     \draw[lecture curve,domain=\lo:\hi,samples=50] plot (\x,{1/cos(180*\x)});
   }
-  \node[below left] at (0,0) {$O$};
+  \node[anchor=north east,inner sep=.85bp] at (0,0) {$O$};
 \end{tikzpicture}\hspace{7mm}\begin{tikzpicture}[x=13mm,y=5.05mm]
   \draw[lecture axis] (-2.35,0)--(2.38,0) node[right] {$x$};
   \draw[lecture axis] (0,-3.1)--(0,3.52) node[above] {$y$};
-  \node at (0,4.72) {$y=\csc x=\dfrac1{\sin x}$};
+  \node at (1.20,4.72) {$y=\csc x=\dfrac1{\sin x}$};
   \foreach \k/\tick in {-2/{$-2\pi$},-1/{$-\pi$},1/{$\pi$},2/{$2\pi$}}{
     \draw[lecture guide] (\k,-3.08)--(\k,3.08);
     \draw (\k,-.10)--(\k,.10);
@@ -63,17 +62,17 @@
   }
   \foreach \j in {-1,1}{
     \draw[lecture guide] (-2.20,\j)--(2.20,\j);
-    \node[right,fill=white,inner sep=1pt] at (0,\j) {$\j$};
+    \node[below right,fill=white,inner sep=.5bp] at (.05,\j) {$\j$};
   }
   \foreach \lo/\hi in {-1.898/-1.102,-.898/-.102,.102/.898,1.102/1.898}{
     \draw[lecture curve,domain=\lo:\hi,samples=50] plot (\x,{1/sin(180*\x)});
   }
-  \node[below left] at (0,0) {$O$};
+  \node[anchor=north east,inner sep=.85bp] at (0,0) {$O$};
 \end{tikzpicture}%
 }
 
 \newcommand{\LectureArcsinPlot}{%
-\begin{tikzpicture}[x=14mm,y=7.2mm,baseline=(current bounding box.center)]
+\begin{tikzpicture}[x=10mm,y=7.2mm,baseline=(current bounding box.center)]
   \draw[lecture axis] (-1.53,0)--(1.76,0) node[right] {$x$};
   \draw[lecture axis] (0,-1.94)--(0,2.06) node[above] {$y$};
   \draw[lecture guide] (-1,0)--(-1,-1.5708)--(0,-1.5708);
@@ -87,7 +86,7 @@
 }
 
 \newcommand{\LectureArccosPlot}{%
-\begin{tikzpicture}[x=14mm,y=7.2mm,baseline=(current bounding box.center)]
+\begin{tikzpicture}[x=10mm,y=7.2mm,baseline=(current bounding box.center)]
   \draw[lecture axis] (-1.53,0)--(1.76,0) node[right] {$x$};
   \draw[lecture axis] (0,-.43)--(0,3.61) node[above] {$y$};
   \draw[lecture guide] (-1,0)--(-1,3.1416)--(0,3.1416);
@@ -123,13 +122,13 @@
 \begin{tikzpicture}[x=11.6mm,y=10.7mm,baseline=(current bounding box.center)]
   \draw[lecture axis] (-2.0,0)--(2.5,0) node[right] {$x$};
   \draw[lecture axis] (0,-1.5)--(0,1.65) node[above] {$y$};
-  \draw[lecture guide] (-1.5708,0)--(-1.5708,-1);
+  \draw[lecture guide] (-1.5708,0)--(-1.5708,-1)--(0,-1);
   \draw[lecture guide] (1.5708,0)--(1.5708,1)--(0,1);
   \draw[lecture bound] (-1.3,-1.3)--(1.4,1.4) node[right] {$y=x$};
-  \draw[lecture bound] (0,0)--(1.5708,1);
+  \draw[lecture bound] (-1.5708,-1)--(1.5708,1);
   \draw[lecture curve,domain=-1.5708:1.5708,samples=55]
     plot (\x,{sin(deg(\x))}) node[right] {$y=\sin x$};
-  \node[below right,text=lecturepurple] at (.77,.49) {$\frac2\pi x$};
+  \node[below,text=lecturepurple,inner sep=1bp] at (.92,-.12) {$\frac2\pi x$};
   \node[above] at (-1.5708,0) {$-\frac\pi2$};
   \node[below] at (1.5708,0) {$\frac\pi2$};
   \node[left] at (0,1) {$1$};

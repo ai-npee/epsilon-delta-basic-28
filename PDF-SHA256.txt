@@ -1,2 +1,2 @@
-64968191506657c32aa46a9fe28190fb76d6fd2594790345cacbb5e25db075c6  高等数学：epsilon-delta基础课讲义.pdf
-52730f6ee4b5bb7ab55d0e19e92c914f7aac9cef6137a083dc847bc570621db7  [做题本]高等数学：epsilon-delta基础课讲义.pdf
+375bc9599f30c3071b8ec0a8de6bb3bd5c31ed7d365e77be64d73062a8dba8aa  高等数学：epsilon-delta基础课讲义.pdf
+a18cc90d08662d8e5580471c776a8322fec44bc37f8e8f75616bb03d66a8093f  [做题本]高等数学：epsilon-delta基础课讲义.pdf
