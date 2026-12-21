@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{shared/lecture-frontmatter}[2026/12/18 Contents and open-source notice]
+\ProvidesPackage{shared/lecture-frontmatter}[2026/12/18 Contents]
 \RequirePackage{tikz}
 \RequirePackage{graphicx}
 
@@ -76,20 +76,10 @@
   {\noindent\color{LectureFrontInk}\sffamily\LectureFrontChinese\bfseries
     \fontsize{14.5bp}{20bp}\selectfont \zhnum{lectureprefacesection}、#1\par}%
   \nobreak\vspace{1.2mm}}
-\NewDocumentEnvironment{LectureOpenSourceNotice}{}{%
-  \clearpage\thispagestyle{empty}%
-  \thispdfpagelabel{开源声明}%
-  \pdfbookmark[0]{开源声明}{lecture.open.source}%
-  \setcounter{lectureprefacesection}{0}%
-  \setlength{\parskip}{.35em}%
-  \setlength{\parindent}{2em}%
-  \fontsize{10.5bp}{16.5bp}\selectfont
-  \vspace*{9mm}%
-  {\noindent\color{LectureFrontInk}\sffamily\LectureFrontChinese\bfseries
-    \fontsize{28bp}{34bp}\selectfont 开源声明\par}%
-  \vspace{1.8mm}%
-  \noindent{\color{LectureFrontInk}\rule{.38\linewidth}{1.2pt}}\par
-  \vspace{4.5mm}%
-  \ignorespaces
-}{\par\clearpage}
+\newcommand{\LectureStartContentsNumbering}{%
+  \pagenumbering{roman}%
+  % Retain the original contents folio and subsequent public page anchor names.
+  \setcounter{page}{2}%
+  \ifHy@hypertexnames\else\Hy@GlobalStepCount\Hy@pagecounter\fi
+}
 \endinput
