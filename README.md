@@ -1,5 +1,7 @@
 # 高等数学：epsilon-delta基础课讲义
 
+> **最新修正版 [v1.0.5](https://github.com/ai-npee/epsilon-delta-basic-28/releases/tag/v1.0.5)**：已更正信息页 QQ 群邀请链接及二维码，其他内容保持原样。旧 Release 保留。
+
 基于 epsilon-delta 原讲义的独立 LaTeX 重建项目。讲义保留正文、例题和解答；做题本使用同一题干，只保留题目及答题留白。讲义内的知识框架与对应小节可双向跳转。
 
 本项目开源地址：[ai-npee/epsilon-delta-basic-28](https://github.com/ai-npee/epsilon-delta-basic-28)。
